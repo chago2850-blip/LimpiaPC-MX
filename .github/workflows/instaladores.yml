@@ -36,7 +36,7 @@ jobs:
       - run: npm ci
       - name: Pruebas unitarias (ventilador y temperatura)
         if: runner.os == 'Linux'
-        run: node --test test/
+        run: node --test test/*.test.js
       - name: Prueba automática (Linux)
         if: runner.os == 'Linux'
         run: xvfb-run -a npx electron --no-sandbox scripts/selftest.js
