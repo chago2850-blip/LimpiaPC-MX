@@ -26,6 +26,7 @@ app.whenReady().then(async () => {
   fs.writeFileSync(path.join(tmp, 'eicar.com'), eicar);
 
   await t('salud', async () => { const h = M('modules/health'); const s = await h.snapshot(); const i = await h.info(); return `${i.os} · CPU ${s.cpu.load}% · RAM ${s.mem.pct}% · disco ${s.disk.pct}% · salud ${s.score.value}`; });
+  await t('ventilador y temperatura', async () => { const r = await M('modules/thermal').readNow(); return `${r.source} · CPU ${r.cpu ?? '—'} °C · ${r.fans.length} ventiladores · ${r.temps.length} sensores`; });
   await t('limpieza.scan', async () => { const r = await M('modules/cleanup').scan(); return r.map(c => `${c.id}:${U.fmtBytes(c.bytes)}`).join(', '); });
   await t('protección.inspect', async () => { const p = M('modules/protection'); const out = []; for (const f of fs.readdirSync(tmp)) { const full = path.join(tmp, f); const r = await p.inspectFile(full, fs.statSync(full)); if (r.length) out.push(f + ' → ' + r.join('; ')); } if (out.length < 2) throw new Error('No detectó las muestras: ' + out); return out.join(' | '); });
   await t('protección.privacidad', async () => (await M('modules/protection').scanPrivacy()).map(b => b.browser).join(', ') || 'sin navegadores');
