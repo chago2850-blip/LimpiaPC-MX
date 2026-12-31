@@ -29,6 +29,7 @@ const ICONS = {
   disk: I('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),
   battery: I('<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/>'),
   temp: I('<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>'),
+  fan: I('<circle cx="12" cy="12" r="2"/><path d="M12 10c0-3 .5-7 3.5-7S19 6 14 10.5"/><path d="M14 12c3 0 7 .5 7 3.5S18 19 13.5 14"/><path d="M12 14c0 3-.5 7-3.5 7S5 18 10 13.5"/><path d="M10 12c-3 0-7-.5-7-3.5S6 5 10.5 10"/>'),
   net: I('<path d="M7 17V7l-3 3M17 7v10l3-3"/>'),
   play: I('<path d="M7 4l13 8-13 8z"/>'),
   refresh: I('<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>'),
@@ -89,8 +90,8 @@ function modal({ title, body = '', ok = 'Aceptar', cancel = 'Cancelar', danger =
 
 function ring(pct, color = 'url(#g)', size = 220, stroke = 14) {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
-  return `<svg viewBox="0 0 ${size} ${size}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
-  <circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="${stroke}" fill="none"/>
+  return `<svg viewBox="0 0 ${size} ${size}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d42f0"/><stop offset="1" stop-color="#b79cff"/></linearGradient></defs>
+  <circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="${stroke}" fill="none"/>
   <circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="${color}" stroke-width="${stroke}" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.max(0, Math.min(1, pct / 100)))}" style="transition:stroke-dashoffset .5s"/></svg>`;
 }
 

@@ -1,0 +1,162 @@
+/* LimpiaPc-MX — Tema «Nocturno»  ·  SPDX-License-Identifier: GPL-3.0-or-later
+   Grafito en relieve suave (neumorfismo) con luz violeta en lo activo, interruptores con
+   perilla luminosa, barras tipo deslizador y esfera de termostato. Variante clara incluida.
+   Se carga después de app.css y solo redefine. */
+:root, :root[data-theme="dark"] {
+  --bg0: #1d1e25; --bg1: #26272f; --bg2: #2c2d36;
+  --face-1: #2a2b34; --face-2: #22232a; --well: #1a1b21;
+  --hi: rgba(255,255,255,.045); --lo: rgba(0,0,0,.55); --rim: rgba(255,255,255,.06);
+  --glass: rgba(255,255,255,.035); --glass2: rgba(255,255,255,.07);
+  --line: rgba(255,255,255,.07); --text: #ecebf3; --muted: #9a98ad; --dim: #6b6a7c;
+  --a1: #9d7bff; --a2: #7dd3fc; --glow: rgba(157,123,255,.55);
+  --grad: linear-gradient(135deg, #a98bff 0%, #7c4dff 55%, #6233ea 100%);
+  --grad-soft: linear-gradient(145deg, var(--face-1), var(--face-2));
+  --shadow: -5px -5px 12px var(--hi), 8px 10px 22px var(--lo);
+  --shadow-sm: -2px -2px 6px var(--hi), 4px 5px 10px var(--lo);
+  --shadow-lift: -6px -6px 14px rgba(255,255,255,.06), 12px 16px 30px rgba(0,0,0,.65);
+  --inset: inset 3px 3px 7px rgba(0,0,0,.55), inset -2px -2px 6px rgba(255,255,255,.04);
+  --radius: 22px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg0: #e4e5ec; --bg1: #eceef4; --bg2: #e1e3ea;
+  --face-1: #eceef4; --face-2: #dfe1e9; --well: #d9dbe4;
+  --hi: rgba(255,255,255,.95); --lo: rgba(150,154,178,.55); --rim: rgba(255,255,255,.7);
+  --glass: rgba(80,76,120,.04); --glass2: rgba(80,76,120,.08);
+  --line: rgba(80,76,120,.10); --text: #23222e; --muted: #6c6a80; --dim: #9a98ac;
+  --a1: #7c4dff; --a2: #0ea5e9; --glow: rgba(124,77,255,.45);
+  --shadow: -6px -6px 14px var(--hi), 7px 8px 18px var(--lo);
+  --shadow-sm: -3px -3px 7px var(--hi), 4px 4px 9px var(--lo);
+  --shadow-lift: -8px -8px 18px var(--hi), 10px 12px 26px var(--lo);
+  --inset: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
+  color-scheme: light;
+}
+
+/* ---------- Fondo y barra lateral ---------- */
+body, :root[data-theme="light"] body {
+  background: radial-gradient(900px 600px at 90% -10%, color-mix(in srgb, var(--a1) 14%, transparent), transparent 65%),
+              radial-gradient(700px 600px at 0% 110%, color-mix(in srgb, var(--a1) 9%, transparent), transparent 60%), var(--bg0);
+}
+.app { grid-template-columns: 262px 1fr; padding: 12px 0 12px 12px; }
+.sidebar { background: linear-gradient(145deg, var(--face-1), var(--face-2)); border: 1px solid var(--rim); border-radius: 26px; box-shadow: var(--shadow); }
+.brand img { filter: drop-shadow(0 0 10px var(--glow)); }
+.nav a { border-radius: 14px; }
+.nav a svg { color: color-mix(in srgb, var(--c, var(--muted)) 85%, var(--text)); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c, transparent) 45%, transparent)); }
+.nav a:hover { background: var(--glass); }
+.nav a.active { background: var(--well); box-shadow: var(--inset); color: var(--text); }
+.nav a.active::before { left: 4px; top: 50%; bottom: auto; height: 6px; width: 6px; margin-top: -3px; border-radius: 50%; background: var(--a1); box-shadow: 0 0 10px 2px var(--glow); }
+.nav .badge { box-shadow: 0 0 10px rgba(251,113,133,.6); }
+.side-foot { border-top-color: var(--line); }
+.mini-stat .bar, .progress { background: var(--well); box-shadow: var(--inset); }
+.mini-stat .bar i { background: linear-gradient(90deg, #6d42f0, #b79cff); box-shadow: 0 0 8px var(--glow); }
+
+/* ---------- Tarjetas y botones en relieve ---------- */
+.card { background: linear-gradient(145deg, var(--face-1), var(--face-2)); border: 1px solid var(--rim); border-radius: var(--radius); box-shadow: var(--shadow); backdrop-filter: none; }
+.card.hover:hover { background: linear-gradient(145deg, var(--face-1), var(--face-2)); box-shadow: var(--shadow-lift); }
+.card.hover:active { box-shadow: var(--inset); transform: none; }
+.card .ico { border-radius: 50%; background: linear-gradient(145deg, var(--face-1), var(--face-2)); box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--rim); color: color-mix(in srgb, var(--c, var(--a1)) 85%, var(--text)); }
+.card .ico svg { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c, var(--a1)) 55%, transparent)); }
+.stat-big { font-weight: 300; letter-spacing: -.8px; }
+h1 { font-weight: 700; }
+.health-hero { background: linear-gradient(145deg, var(--face-1), var(--face-2)); }
+.btn { background: linear-gradient(145deg, var(--face-1), var(--face-2)); box-shadow: var(--shadow-sm); border: 1px solid var(--rim); border-radius: 14px; }
+.btn:hover { filter: none; color: var(--a1); }
+.btn:active { box-shadow: var(--inset); }
+.btn.primary { background: var(--grad); color: #fff; border-color: rgba(255,255,255,.18); box-shadow: 0 8px 22px -6px var(--glow), var(--shadow-sm); }
+.btn.primary:hover { color: #fff; filter: brightness(1.08); }
+.btn.danger { background: linear-gradient(145deg, #ff7a93, #f43f5e 60%, #d92a4a); color: #fff; border-color: rgba(255,255,255,.16); }
+.btn.danger:hover { color: #fff; }
+.btn.ghost { background: transparent; box-shadow: none; border-color: var(--line); }
+.btn.ghost:hover { background: var(--glass); }
+.btn.big { border-radius: 40px; }
+.btn.icon.ghost { border-radius: 50%; background: linear-gradient(145deg, var(--face-1), var(--face-2)); box-shadow: var(--shadow-sm); border-color: var(--rim); }
+
+/* ---------- Héroes de módulo: esfera en relieve con el color como brillo ---------- */
+.hero .orb { background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 22%, var(--face-1)), var(--face-2) 72%);
+  box-shadow: var(--shadow), 0 0 80px -10px color-mix(in srgb, var(--c) 45%, transparent), inset 0 0 0 1px var(--rim); }
+.hero .orb svg { color: color-mix(in srgb, var(--c) 80%, #fff); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--c) 70%, transparent)); }
+.hero .orb::after { border: 2px solid color-mix(in srgb, var(--c) 35%, transparent); inset: -16px; }
+.done .check { background: var(--grad); box-shadow: 0 0 40px -4px var(--glow), var(--shadow); }
+
+/* ---------- Progreso: barra violeta tipo deslizador ---------- */
+.progress { height: 10px; }
+.progress i { background: linear-gradient(90deg, #6d42f0, #9d7bff 70%, #c4b0ff); box-shadow: 0 0 10px -1px var(--glow); position: relative; }
+.chart-bars i { background: linear-gradient(180deg, #b79cff, #6d42f0); box-shadow: 0 0 6px -1px var(--glow); }
+.ring-track, .gauge .ring-track { stroke: var(--well); }
+:root[data-theme="light"] .ring-track { stroke: #d3d5df; }
+.gauge, .ring { border-radius: 50%; }
+.gauge { box-shadow: var(--shadow-sm); background: linear-gradient(145deg, var(--face-1), var(--face-2)); }
+
+/* ---------- Controles ---------- */
+input[type=checkbox] { border-color: var(--dim); background: var(--well); box-shadow: var(--inset); border-radius: 7px; }
+input[type=checkbox]:checked { background: var(--grad); box-shadow: 0 0 8px -1px var(--glow); }
+input[type=checkbox].switch { width: 42px; height: 24px; background: var(--well); box-shadow: var(--inset); }
+input[type=checkbox].switch::after { width: 18px; height: 18px; top: 3px; left: 3px; background: linear-gradient(145deg, #8d8ba0, #5d5b6e); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+:root[data-theme="light"] input[type=checkbox].switch::after { background: linear-gradient(145deg, #fff, #c9cbd8); }
+input[type=checkbox].switch:checked { background: linear-gradient(90deg, #5b2fe0, #8b5cf6); box-shadow: inset 0 1px 3px rgba(0,0,0,.35), 0 0 12px -2px var(--glow); }
+input[type=checkbox].switch:checked::after { left: 21px; width: 18px; height: 18px; background: radial-gradient(circle at 40% 35%, #fff, #e4d9ff 60%, #c4b0ff); box-shadow: 0 0 10px 2px rgba(196,176,255,.8); }
+input[type=text], input[type=number], select { background: var(--well); border: 1px solid transparent; box-shadow: var(--inset); border-radius: 12px; }
+input[type=text]:focus, input[type=number]:focus, select:focus { border-color: color-mix(in srgb, var(--a1) 60%, transparent); }
+.tabs { background: var(--well); box-shadow: var(--inset); border-radius: 16px; }
+.tabs button.on { background: var(--grad); color: #fff; box-shadow: 0 0 14px -2px var(--glow); border-radius: 12px; }
+.pill { background: var(--well); box-shadow: var(--inset); }
+.pill.ok, .pill.warn, .pill.bad, .pill.info { box-shadow: none; display: inline-flex; align-items: center; gap: 5px; }
+.pill.ok::before, .pill.warn::before, .pill.bad::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+.item:hover, .cat:hover, .notif:hover { background: var(--glass); }
+.cat.sel { background: var(--well); box-shadow: var(--inset); }
+.thumb { background: var(--well); box-shadow: var(--inset); }
+.bottombar { background: linear-gradient(0deg, var(--bg0) 60%, transparent); }
+.modal-bg { background: rgba(10,10,16,.55); }
+.modal, .tip, .toast { background: linear-gradient(145deg, var(--face-1), var(--face-2)); border-color: var(--rim); box-shadow: 0 30px 70px -20px rgba(0,0,0,.6), var(--shadow); }
+.modal { border-radius: 26px; }
+pre.out { background: var(--well); box-shadow: var(--inset); }
+.stack { background: var(--well); box-shadow: var(--inset); }
+
+/* ---------- Monitor de ventilador y temperatura ---------- */
+.thermal { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 22px; align-items: center; margin-top: 12px; }
+@media (max-width: 1150px) { .thermal { grid-template-columns: 200px 1fr; } .th-side { grid-column: 1 / -1; } }
+.th-dial { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.th-h { margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; font-size: 10.5px; }
+.dial { position: relative; width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(145deg, var(--face-1), var(--face-2)); box-shadow: var(--shadow); }
+.dial svg { width: 100%; height: 100%; }
+.dial-face { fill: var(--well); filter: drop-shadow(0 0 0 transparent); }
+.dial-track { stroke: var(--well); }
+:root[data-theme="light"] .dial-track { stroke: #d3d5df; }
+.dial-ticks line { stroke: var(--dim); stroke-width: 1.4; opacity: .55; }
+.dial-arc { filter: drop-shadow(0 0 6px var(--glow)); transition: d .6s; }
+.dial-knob { fill: #f4f0ff; stroke: rgba(157,123,255,.55); stroke-width: 5; filter: drop-shadow(0 0 8px var(--glow)); }
+.dial.warm .dial-knob { stroke: rgba(251,191,36,.6); } .dial.hot .dial-knob { stroke: rgba(251,113,133,.7); }
+.dial-val { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.dial-val .t { font-size: 42px; font-weight: 300; letter-spacing: -1.5px; line-height: 1; }
+.dial-val .t sup { font-size: 15px; font-weight: 500; vertical-align: top; margin-left: 2px; }
+.dial-val small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+.dial.hot .dial-val .t { color: var(--bad); } .dial.warm .dial-val .t { color: var(--warn); }
+.fan-row { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 18px; background: var(--well); box-shadow: var(--inset); margin-bottom: 10px; }
+.fan-ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, var(--face-1), var(--face-2)); box-shadow: var(--shadow-sm); color: var(--a1); }
+.fan-ico svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px var(--glow)); }
+.fan-ico[style*="--spin"] svg { animation: spin var(--spin) linear infinite; }
+.fan-row.stopped .fan-ico, .empty-fan .fan-ico { color: var(--dim); } .fan-row.stopped .fan-ico svg, .empty-fan .fan-ico svg { filter: none; }
+.fan-row.stopped .fan-v b { color: var(--bad); }
+.empty-fan { grid-template-columns: 46px 1fr; }
+.fan-t { min-width: 0; } .fan-t b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fan-t span { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.fan-v { text-align: right; } .fan-v b { font-size: 22px; font-weight: 300; letter-spacing: -.5px; display: block; font-variant-numeric: tabular-nums; } .fan-v small { color: var(--muted); font-size: 11px; }
+.slider { position: relative; height: 6px; border-radius: 6px; margin-top: 7px; background: var(--bg0); box-shadow: var(--inset); }
+.slider i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: linear-gradient(90deg, #6d42f0, #9d7bff); box-shadow: 0 0 8px -1px var(--glow); }
+.slider i::after { content: ''; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #e4d9ff 60%, #b79cff); box-shadow: 0 0 8px 2px var(--glow); }
+.th-side .chart-bars { height: 56px; }
+.th-sensors { margin-top: 12px; display: grid; gap: 6px; }
+.th-sensors .ellip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%; color: var(--muted); }
+.th-sensors b.warn { color: var(--warn); } .th-sensors b.bad { color: var(--bad); }
+
+/* ---------- Tarjetas del panel con esfera (Procesador, Memoria, Disco…) ---------- */
+.dial-tile { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 14px 14px; }
+.dial-tile .dt-head { align-self: stretch; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12.5px; }
+.dial-tile .dt-head .ico { width: 34px; height: 34px; margin: 0; } .dial-tile .dt-head .ico svg { width: 18px; height: 18px; }
+.dial-tile .dial { box-shadow: var(--shadow-sm); }
+.dial-tile .dial-val .t { font-size: 30px; letter-spacing: -1px; }
+.dial-tile .dial-val .t sup { font-size: 12px; }
+.dial-tile .dial-val small { font-size: 10.5px; margin-top: 2px; }
+.dial-tile .dt-foot { min-height: 30px; display: flex; align-items: center; justify-content: center; align-self: stretch; }
+.dial-tile .dial-arc { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 55%, transparent)); }
+.health-hero .dial .dial-val .t { font-size: 38px; }
